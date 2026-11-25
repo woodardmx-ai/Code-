@@ -1,0 +1,15 @@
+{
+  "name": "Raft Toolkit",
+  "author": "woodardmx-ai",
+  "description": "Survival helpers: heal, feed, give items and a toggleable God Mode (F7).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "icon": "",
+  "banner": "",
+  "gameVersion": "",
+  "updateUrl": "",
+  "excludedFiles": [],
+  "requiredDependencies": [],
+  "isModPermanent": false,
+  "pinnedFiles": []
+}
