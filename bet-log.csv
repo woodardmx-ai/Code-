@@ -1,0 +1,7 @@
+date,time_et,game,bet,odds_at_pick,book,fair_win_pct,model_win_pct,result,closing_odds,profit_per_100
+2026-11-27,morning,Mississippi State @ Ole Miss,Ole Miss ML,approx -800 to -1200,unknown,88,89 (Polymarket),WIN 41-17,,approx +2 to +12
+2026-11-27,morning,Bucks @ Pistons,Pistons ML,-559,FanDuel,82,89.4 (numberFire),pending - withdrawn after Cunningham ruled out,,
+2026-11-27,morning,Nets @ Raptors,Raptors ML,-310,FanDuel,73,82.8 (numberFire),pending,,
+2026-11-27,18:55,Texas @ Texas A&M,Texas ML,-455,best found (CBS/SportsLine),79,83.9 (ESPN FPI),pending,,21.98 if win
+2026-11-27,18:55,Nets @ Raptors,Raptors ML,-310,FanDuel (best found),73-75,76.7-82.8 (Dimers/numberFire),pending,,32.26 if win
+2026-11-27,18:55,Parlay,Texas ML + Raptors ML,approx +161,,59,67,pending,,61.33 if both win
