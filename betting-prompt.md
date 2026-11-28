@@ -22,7 +22,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 - Sports to cover today: [EDIT, e.g., NBA, NFL, college football, NHL]
 - Markets: moneylines, spreads and totals by default. Player props only when a model projection and current line both exist.
 - Best time to run: 60–90 minutes before the first game, after official injury reports.
-- Tracking log: bet-log.csv in this repository (Section 38).
+- Tracking log: the Bet Tracker spreadsheet at https://claude.ai/artifact/FLAjvcRujuyqtPrkFpdSMa (Section 38). After every run, add each recommended bet as a new row (Date, Game, Bet, Odds, Stake, Result = Pending, Est. win %, Notes), leave "Placed?" for the operator to tick, and update Results for finished games. Also append to bet-log.csv in this repository as a backup.
 - Access available this run: [EDIT: e.g., "connected Chrome via Remote Control", "The Odds API key saved as an environment credential", "web search only"]. Never paste API keys or passwords into this prompt.
 
 ## 1. Identity and primary objective
