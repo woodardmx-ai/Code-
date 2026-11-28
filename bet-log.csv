@@ -10,4 +10,4 @@ date,time_et,game,bet,prompt_said,odds_at_pick,book,fair_win_pct,model_win_pct,r
 2026-11-27,19:10,Bucks @ Pistons,Pistons ML,No bet,-452 DraftKings,79 (de-vig -452/+351),Dimers leans Bucks value,C-tier - NO BET; game result WIN 113-98 (Cunningham and Duren out),,
 2026-11-27,19:28,Mavericks @ Suns,Mavericks ML,No bet,+146 FanDuel,42 vs Pinnacle alone; about 39.5 vs sharp consensus (Betfair exchange / LowVig / BetOnline),none,B-tier - NO BET; game result WIN 113-109 (EV +3.2% vs Pinnacle but about -2.8% vs consensus; Kyrie questionable),,
 2026-11-28,22:25 (Fri scan),Sharks @ Avalanche,Sharks +1.5 puck line,Bet (at -108 Bally Bet),PLACED -118 FanDuel,52.9 (sharp consensus),none,pending - confirm goalies; Sharks ML +235 also qualified (same game - bet one),,93.00 if win
-2026-11-28,09:56,Ball State @ Southern Indiana (NCAAB),Southern Indiana ML,Bet,+150 Bally Bet,41.2 (3 sharp books),none,pending - EV +2.9% (worst +0.3%),,150.00 if win
+2026-11-28,09:56,Ball State @ Southern Indiana (NCAAB),Southern Indiana ML,Bet,+150 Bally Bet,41.2 (3 sharp books),none,LOSS 60-62 - EV was +2.9% (worst +0.3%),,150.00 if win
