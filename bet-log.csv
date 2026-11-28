@@ -5,3 +5,6 @@ date,time_et,game,bet,odds_at_pick,book,fair_win_pct,model_win_pct,result,closin
 2026-11-27,18:55,Texas @ Texas A&M,Texas ML,-455,best found (CBS/SportsLine),79,83.9 (ESPN FPI),pending,,21.98 if win
 2026-11-27,18:55,Nets @ Raptors,Raptors ML,-310,FanDuel (best found),73-75,76.7-82.8 (Dimers/numberFire),pending,,32.26 if win
 2026-11-27,18:55,Parlay,Texas ML + Raptors ML,approx +161,,59,67,pending,,61.33 if both win
+2026-11-27,19:10,Texas @ Texas A&M,Texas ML (re-run with full prompt),-450 BetMGM,80 (de-vig -475/+375),83.9 (ESPN FPI); blended 81.8,B-tier - NO BET (EV about -2% on blended prob),,
+2026-11-27,19:10,Nets @ Raptors,Raptors ML (re-run with full prompt),-310 FanDuel,73 (de-vig -310/+250),76.7-82.8; blended 76.2,B-tier - NO BET (EV about +0.8% below +2% threshold),,
+2026-11-27,19:10,Bucks @ Pistons,Pistons ML,-452 DraftKings,79 (de-vig -452/+351),Dimers leans Bucks value,C-tier - NO BET (Cunningham and Duren out),,
