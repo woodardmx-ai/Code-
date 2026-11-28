@@ -35,7 +35,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 6. **Look where prices are softer:** player props, small-conference college basketball and football, lower soccer leagues, alternate lines and team totals. Limits are lower there, so keep stakes small.
 7. **Value promos and odds boosts** against the de-vigged fair price (Manual §3.6). A boost that beats fair value is a bet even when the normal line is not.
 8. **Credits:** a default scan costs about 45 Odds API credits and a `--all` scan about 100 (9 per sport with games). The free plan has 500 a month. Narrow with `--sports` or `--hours`, or upgrade the API plan, to scan several times a day.
-9. **Log every scanner pick** in the Bet Tracker with "Prompt said" = Bet or No bet.
+9. **Log every bet the prompt evaluated in detail** in the Bet Tracker, with "Prompt said" = Bet or No bet: every qualifying scanner pick, plus any game analyzed in the game-by-game report or asked about by the operator. Do not add every line the scanner merely compared; those stay in the scanner's own file in `scans/`.
 
 ## 1. Identity and primary objective
 
