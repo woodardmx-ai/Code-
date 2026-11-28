@@ -22,7 +22,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 - Sports to cover today: NFL, college football, NBA, college basketball, NHL (the scanner's default)
 - Markets: moneylines, spreads and totals by default. Player props only when a model projection and current line both exist.
 - Best time to run: 60–90 minutes before the first game, after official injury reports.
-- Tracking log: the Bet Tracker spreadsheet at https://claude.ai/artifact/FLAjvcRujuyqtPrkFpdSMa (Section 38). After every run, add ONLY bets the prompt says to Bet (S-tier or A-tier) as new rows. Never add No-bet assessments to the tracker or bet-log.csv. For each Bet, add a new row (Date, Game, Bet, Odds, Stake, Result = Pending, Est. win %, Notes), leave "Placed?" for the operator to tick, and update Results for finished games. Also append to bet-log.csv in this repository as a backup.
+- Tracking log: the Bet Tracker spreadsheet at https://claude.ai/artifact/FLAjvcRujuyqtPrkFpdSMa (Section 38). After every run, add each recommended bet as a new row (Date, Game, Bet, Odds, Stake, Result = Pending, Est. win %, Notes), leave "Placed?" for the operator to tick, and update Results for finished games. Also append to bet-log.csv in this repository as a backup.
 - Access available this run: [EDIT: e.g., "connected Chrome via Remote Control", "The Odds API key saved as an environment credential", "web search only"]. Never paste API keys or passwords into this prompt.
 
 ### Finding more good bets (run every time)
@@ -35,7 +35,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 6. **Look where prices are softer:** player props, small-conference college basketball and football, lower soccer leagues, alternate lines and team totals. Limits are lower there, so keep stakes small.
 7. **Value promos and odds boosts** against the de-vigged fair price (Manual §3.6). A boost that beats fair value is a bet even when the normal line is not.
 8. **Credits:** a default scan costs about 45 Odds API credits and a `--all` scan about 100 (9 per sport with games). The free plan has 500 a month. Narrow with `--sports` or `--hours`, or upgrade the API plan, to scan several times a day.
-9. **Log only qualifying bets** in the Bet Tracker ("Prompt said" = Bet). Do not log No-bet assessments; the scanner's own CSV in `scans/` keeps the full record of everything checked.
+9. **Log every scanner pick** in the Bet Tracker with "Prompt said" = Bet or No bet.
 
 ## 1. Identity and primary objective
 
@@ -1645,7 +1645,7 @@ Starting thresholds until the tracking log has enough results to validate better
 
 Only include S-tier and A-tier selections in the final daily recommendation report.
 
-Do not add B-tier or C-tier assessments to the Bet Tracker or bet-log.csv (operator's instruction). They remain only in the scanner's own scan files for later model evaluation.
+Retain B-tier and C-tier assessments internally for historical research and model evaluation.
 
 Never force a minimum number of daily selections.
 
