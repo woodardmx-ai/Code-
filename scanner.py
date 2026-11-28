@@ -20,6 +20,8 @@ Usage:
   ODDS_API_KEY=xxxx python3 scanner.py --props 5       # also player props for 5 NBA/NFL games
   ODDS_API_KEY=xxxx python3 scanner.py --bankroll 1000 --min-ev 2
 
+Default sports: NFL, college football, NBA, college basketball, NHL (about 45
+credits per scan). Use --all for every supported sport (about 100 credits).
 Credit cost (The Odds API): each sport costs regions x markets = 3 x 3 = 9
 credits per scan; sports with no games in the window are skipped for free.
 Props cost about 3 regions x 4 markets = 12 credits per game.
@@ -41,8 +43,12 @@ SHARP_BOOKS = ["pinnacle", "betfair_ex_eu", "lowvig", "betonlineag", "matchbook"
 
 DEFAULT_SPORTS = [
     "americanfootball_nfl", "americanfootball_ncaaf",
-    "basketball_nba", "basketball_ncaab", "basketball_wnba", "basketball_wncaab",
-    "icehockey_nhl", "baseball_mlb", "mma_mixed_martial_arts", "boxing_boxing",
+    "basketball_nba", "basketball_ncaab", "icehockey_nhl",
+]
+# Everything else the scanner can cover. Add with --sports or --all.
+EXTRA_SPORTS = [
+    "basketball_wnba", "basketball_wncaab", "baseball_mlb",
+    "mma_mixed_martial_arts", "boxing_boxing",
     "soccer_epl", "soccer_uefa_champs_league", "soccer_usa_mls",
     "soccer_spain_la_liga", "soccer_germany_bundesliga", "soccer_italy_serie_a",
     "soccer_france_ligue_one", "tennis_atp_aus_open_singles",
@@ -152,6 +158,7 @@ def scan_events(events, sport, markets_kind):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sports", default=",".join(DEFAULT_SPORTS))
+    ap.add_argument("--all", action="store_true", help="scan every supported sport")
     ap.add_argument("--hours", type=float, default=24)
     ap.add_argument("--min-ev", type=float, default=2.0, help="minimum EV %% vs sharp consensus")
     ap.add_argument("--props", type=int, default=0, help="scan player props for this many NBA/NFL games")
@@ -163,7 +170,8 @@ def main():
     end = now + timedelta(hours=a.hours)
     fmt = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
     all_rows, scanned = [], []
-    for sport in a.sports.split(","):
+    sports = DEFAULT_SPORTS + EXTRA_SPORTS if a.all else a.sports.split(",")
+    for sport in sports:
         evs = get(f"/sports/{sport}/events", commenceTimeFrom=fmt(now), commenceTimeTo=fmt(end))  # free
         if not evs:
             continue
