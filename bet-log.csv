@@ -9,3 +9,4 @@ date,time_et,game,bet,prompt_said,odds_at_pick,book,fair_win_pct,model_win_pct,r
 2026-11-27,19:10,Nets @ Raptors,Raptors ML (re-run with full prompt),No bet,-310 FanDuel,73 (de-vig -310/+250),76.7-82.8; blended 76.2,B-tier - NO BET; game result WIN 124-100 (EV about +0.8% below +2% threshold),,
 2026-11-27,19:10,Bucks @ Pistons,Pistons ML,No bet,-452 DraftKings,79 (de-vig -452/+351),Dimers leans Bucks value,C-tier - NO BET; game result WIN 113-98 (Cunningham and Duren out),,
 2026-11-27,19:28,Mavericks @ Suns,Mavericks ML,No bet,+146 FanDuel,42 vs Pinnacle alone; about 39.5 vs sharp consensus (Betfair exchange / LowVig / BetOnline),none,B-tier - NO BET (EV +3.2% vs Pinnacle but about -2.8% vs consensus; Kyrie questionable),,
+2026-11-28,22:25 (Fri scan),Sharks @ Avalanche,Sharks +1.5 puck line,Bet,-108 Bally Bet,52.9 (sharp consensus),none,pending - confirm goalies; Sharks ML +235 also qualified (same game - bet one),,93.00 if win
