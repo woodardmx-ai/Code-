@@ -160,7 +160,9 @@ def main():
     ap.add_argument("--sports", default=",".join(DEFAULT_SPORTS))
     ap.add_argument("--all", action="store_true", help="scan every supported sport")
     ap.add_argument("--hours", type=float, default=24)
-    ap.add_argument("--min-ev", type=float, default=2.0, help="minimum EV %% vs sharp consensus")
+    ap.add_argument("--min-ev", type=float, default=3.0, help="minimum EV %% vs sharp consensus")
+    ap.add_argument("--max-fav", type=int, default=-300, help="skip favorites priced worse than this (American odds)")
+    ap.add_argument("--min-sharp", type=int, default=3, help="minimum number of sharp books, Pinnacle required")
     ap.add_argument("--props", type=int, default=0, help="scan player props for this many NBA/NFL games")
     ap.add_argument("--bankroll", type=float, default=0)
     ap.add_argument("--out", default="scans")
@@ -186,7 +188,10 @@ def main():
                 if ev:
                     all_rows += scan_events([ev], sport, "props")
 
-    picks = [r for r in all_rows if r["ev_pct"] >= a.min_ev and r["ev_worst_pct"] > 0 and r["sharp_sources"] >= 2]
+    max_fav_dec = 1 + 100 / abs(a.max_fav)
+    picks = [r for r in all_rows if r["ev_pct"] >= a.min_ev and r["ev_worst_pct"] > 0
+             and r["sharp_sources"] >= a.min_sharp and r["ev_pinnacle_pct"] is not None
+             and r["decimal"] >= max_fav_dec]
     near = [r for r in all_rows if r not in picks and r["ev_pct"] >= 0]
     for r in picks:
         b = r["decimal"] - 1
@@ -208,7 +213,7 @@ def main():
 
     print(f"Scan {now.astimezone(ET):%a %b %d %I:%M %p ET} | window {a.hours:g}h | credits left: {remaining}")
     print(f"Sports with games: {', '.join(scanned) or 'none'}")
-    print(f"Bets compared: {len(all_rows)} | qualify (EV >= {a.min_ev}% vs consensus, positive vs every sharp book, 2+ sharp sources): {len(picks)}")
+    print(f"Bets compared: {len(all_rows)} | qualify (EV >= {a.min_ev}% vs consensus, positive vs every sharp book, {a.min_sharp}+ sharp books incl. Pinnacle, no favorite worse than {a.max_fav}): {len(picks)}")
     print(f"Full results: {path}\n")
     hdr = "| Start (ET) | Game | Bet | Best price | Fair win % | EV | EV worst case | Profit on $100 | Stake |"
     print("QUALIFYING BETS"); print(hdr); print("|" + "---|" * 9)
