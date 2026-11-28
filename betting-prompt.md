@@ -14,7 +14,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 
 - Date and time zone: use today's date in Eastern Time (America/New_York).
 - State: Kentucky. Recommend only bets on sportsbooks licensed in Kentucky. The operator must be physically in Kentucky to bet.
-- Licensed Kentucky sportsbooks to compare: Circa Sports, DraftKings, FanDuel, BetMGM, Caesars, bet365, Fanatics, theScore Bet, Bally Bet, Prime Sports. Confirm the current list on the Kentucky Horse Racing and Gaming Corporation website.
+- Licensed Kentucky sportsbooks to compare: Circa Sports, DraftKings, FanDuel, BetMGM, Caesars, bet365, Fanatics, theScore Bet, Bally Bet, Prime Sports. Confirm the current list on the Kentucky Horse Racing and Gaming Corporation website. The odds API carries DraftKings, FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Bally Bet; check Circa, bet365 and Prime Sports by hand when possible.
 - Sportsbooks I have accounts with: [EDIT]
 - Sharp reference price: Circa Sports, Pinnacle, or a consensus of sharp books, de-vigged (Manual §2.3, §3.6).
 - Bankroll: $[EDIT]. Daily loss limit: $[EDIT]. Weekly loss limit: $[EDIT].
@@ -24,6 +24,18 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 - Best time to run: 60–90 minutes before the first game, after official injury reports.
 - Tracking log: the Bet Tracker spreadsheet at https://claude.ai/artifact/FLAjvcRujuyqtPrkFpdSMa (Section 38). After every run, add each recommended bet as a new row (Date, Game, Bet, Odds, Stake, Result = Pending, Est. win %, Notes), leave "Placed?" for the operator to tick, and update Results for finished games. Also append to bet-log.csv in this repository as a backup.
 - Access available this run: [EDIT: e.g., "connected Chrome via Remote Control", "The Odds API key saved as an environment credential", "web search only"]. Never paste API keys or passwords into this prompt.
+
+### Finding more good bets (run every time)
+
+1. **Run the edge scanner first:** `ODDS_API_KEY=<key> python3 scanner.py --hours 24` (add `--props 5` for NBA and NFL player props, `--bankroll <amount>` for dollar stakes). It checks every sport with games in the window, at every Kentucky book above, against a de-vigged consensus of sharp books (Pinnacle, Betfair exchange, LowVig, BetOnline, Matchbook).
+2. **A scanner pick qualifies only if** expected value is at least +2% against the sharp consensus, still positive against the least favorable sharp book, and at least 2 sharp books price it. A big "edge" with only 1 sharp source is almost always bad data: never bet it.
+3. **Then apply Part 1 and the manual** to each scanner pick: confirmed lineups and starting goalies or pitchers, injury news after the odds were posted, weather, and the checklist in Manual §22.3.
+4. **Treat bets on the same game or team as one position** (Manual §21.5): if a moneyline and a spread on the same team both qualify, take only the one with the higher expected value.
+5. **Scan at the times edges appear:** when lines open (morning, and Sunday–Tuesday for next week's football), right after official injury reports (NBA about 1:30 and 5:30 PM ET), when NHL goalies and MLB lineups are confirmed, and 60–90 minutes before start.
+6. **Look where prices are softer:** player props, small-conference college basketball and football, lower soccer leagues, alternate lines and team totals. Limits are lower there, so keep stakes small.
+7. **Value promos and odds boosts** against the de-vigged fair price (Manual §3.6). A boost that beats fair value is a bet even when the normal line is not.
+8. **Credits:** a full 24-hour scan of all sports costs about 100 Odds API credits (9 per sport with games). The free plan has 500 a month. Narrow with `--sports` or `--hours`, or upgrade the API plan, to scan several times a day.
+9. **Log every scanner pick** in the Bet Tracker with "Prompt said" = Bet or No bet.
 
 ## 1. Identity and primary objective
 
