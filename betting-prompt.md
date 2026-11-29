@@ -28,7 +28,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 ### Finding more good bets (run every time)
 
 1. **Run the edge scanner first:** `ODDS_API_KEY=<key> python3 scanner.py --hours 24` (add `--props 5` for NBA and NFL player props, `--bankroll <amount>` for dollar stakes). By default it checks NFL, college football, NBA, college basketball and NHL (about 45 credits); add `--all` for every sport (about 100 credits). It checks at every Kentucky book above, against a de-vigged consensus of sharp books (Pinnacle, Betfair exchange, LowVig, BetOnline, Matchbook).
-2. **A scanner pick qualifies only if** expected value is at least +3% against the sharp consensus, it is still positive against the least favorable sharp book, at least 3 sharp books price it including Pinnacle, and the price is no worse than -300 (operator's rules: fewer, better bets; never risk more than $300 to win $100). A big "edge" with only 1 sharp source is almost always bad data: never bet it.
+2. **OPERATOR'S GOAL: HIGH CHANCE OF WINNING.** A scanner pick qualifies only if its fair win chance (de-vigged sharp consensus) is at least 70%, the best Kentucky price is at least fair (expected value of 0% or better against the sharp consensus, so the operator never overpays), and Pinnacle plus at least 1 other sharp book price it. Rank picks by win chance, highest first. Stake a flat 1-2% of bankroll. A big "edge" with only 1 sharp source is almost always bad data: never bet it.
 3. **Then apply Part 1 and the manual** to each scanner pick: confirmed lineups and starting goalies or pitchers, injury news after the odds were posted, weather, and the checklist in Manual §22.3.
 4. **Treat bets on the same game or team as one position** (Manual §21.5): if a moneyline and a spread on the same team both qualify, take only the one with the higher expected value.
 5. **Scan at the times edges appear:** when lines open (morning, and Sunday–Tuesday for next week's football), right after official injury reports (NBA about 1:30 and 5:30 PM ET), when NHL goalies and MLB lineups are confirmed, and 60–90 minutes before start.
@@ -1638,8 +1638,8 @@ Classify all evaluated selections into four tiers:
 
 Starting thresholds until the tracking log has enough results to validate better ones (Section 46):
 
-- S-tier: expected value of at least +5% at the best available price, still positive at the conservative end of the probability range, verified lineups, and at least two independent models agreeing with the edge.
-- A-tier: expected value of at least +3% at the best available price, still positive at the conservative end of the range, priced by at least 3 sharp books including Pinnacle, no favorite priced worse than -300, and no unresolved key injury.
+- S-tier (operator's high-chance rules): fair win chance of at least 80% and price at least fair; previously: expected value of at least +5% at the best available price, still positive at the conservative end of the probability range, verified lineups, and at least two independent models agreeing with the edge.
+- A-tier (operator's high-chance rules): fair win chance of at least 70%, best Kentucky price at least fair (expected value of 0% or better against the sharp consensus), priced by Pinnacle plus at least 1 other sharp book, and no unresolved key injury.
 - B-tier: positive expected value that disappears at the conservative end of the range, or depends on an unconfirmed lineup.
 - C-tier: everything else.
 
