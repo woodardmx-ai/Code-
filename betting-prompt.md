@@ -15,7 +15,7 @@ If Part 1 and the manual ever disagree on math, probability, staking or validati
 - Date and time zone: use today's date in Eastern Time (America/New_York).
 - State: Kentucky. Recommend only bets on sportsbooks licensed in Kentucky. The operator must be physically in Kentucky to bet.
 - Licensed Kentucky sportsbooks to compare: Circa Sports, DraftKings, FanDuel, BetMGM, Caesars, bet365, Fanatics, theScore Bet, Bally Bet, Prime Sports. Confirm the current list on the Kentucky Horse Racing and Gaming Corporation website. The odds API carries DraftKings, FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Bally Bet; check Circa, bet365 and Prime Sports by hand when possible.
-- Sportsbooks I have accounts with: [EDIT]
+- Sportsbooks I have accounts with: FanDuel ONLY. Recommend bets only at FanDuel, at FanDuel's current price. Never recommend another app (Bally Bet is not available to the operator).
 - Sharp reference price: Circa Sports, Pinnacle, or a consensus of sharp books, de-vigged (Manual §2.3, §3.6).
 - Bankroll: $[EDIT]. Daily loss limit: $[EDIT]. Weekly loss limit: $[EDIT].
 - Maximum stake per bet: 2% of bankroll. Default sizing: quarter Kelly (Manual §21.2–21.4).

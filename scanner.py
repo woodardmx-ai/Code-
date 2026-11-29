@@ -34,11 +34,14 @@ API = "https://api.the-odds-api.com/v4"
 ET = ZoneInfo("America/New_York")
 
 # Kentucky-licensed books that The Odds API carries (key -> display name).
-KY_BOOKS = {
+ALL_KY_BOOKS = {
     "draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM",
     "williamhill_us": "Caesars", "fanatics": "Fanatics",
     "espnbet": "theScore Bet", "ballybet": "Bally Bet",
 }
+# Books the operator actually has accounts with. Only these are recommended.
+MY_BOOKS = ["fanduel"]
+KY_BOOKS = {k: v for k, v in ALL_KY_BOOKS.items() if k in MY_BOOKS}
 SHARP_BOOKS = ["pinnacle", "betfair_ex_eu", "lowvig", "betonlineag", "matchbook"]
 
 DEFAULT_SPORTS = [
