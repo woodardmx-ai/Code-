@@ -163,6 +163,7 @@ def main():
     ap.add_argument("--sports", default=",".join(DEFAULT_SPORTS))
     ap.add_argument("--all", action="store_true", help="scan every supported sport")
     ap.add_argument("--hours", type=float, default=24)
+    ap.add_argument("--value-only", action="store_true", help="old mode: only bets that pass the value filters")
     ap.add_argument("--min-prob", type=float, default=70.0, help="minimum fair win chance %% (operator wants high-chance bets)")
     ap.add_argument("--min-ev", type=float, default=0.0, help="minimum EV %% vs sharp consensus (0 = price at least fair)")
     ap.add_argument("--max-fav", type=int, default=-100000, help="skip favorites priced worse than this (American odds)")
@@ -193,6 +194,30 @@ def main():
                     all_rows += scan_events([ev], sport, "props")
 
     max_fav_dec = 1 + 100 / abs(a.max_fav)
+    # OPERATOR'S RULE: every game gets one pick = the moneyline side most likely to win.
+    if not a.value_only:
+        best = {}
+        for r in all_rows:
+            if r["market"] != "h2h":
+                continue
+            k = r["game"]
+            if k not in best or r["fair_pct"] > best[k]["fair_pct"]:
+                best[k] = r
+        every = sorted(best.values(), key=lambda r: -r["fair_pct"])
+        stamp = now.astimezone(ET).strftime("%Y-%m-%d_%H%M")
+        os.makedirs(a.out, exist_ok=True)
+        epath = os.path.join(a.out, f"every_game_{stamp}.csv")
+        with open(epath, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["sport", "start_et", "game", "pick", "fanduel_odds", "win_chance_pct", "profit_on_100", "price_vs_fair_ev_pct", "sharp_books"])
+            for r in every:
+                w.writerow([r["sport"], r["start_et"], r["game"], r["selection"] + " ML", r["best_odds"], r["fair_pct"], r["profit_on_100"], r["ev_pct"], r["sharp_sources"]])
+        print(f"Scan {now.astimezone(ET):%a %b %d %I:%M %p ET} | credits left: {remaining} | games: {len(every)} | file: {epath}")
+        print("| Start (ET) | Game | Pick | FanDuel odds | Win chance | Profit on $100 | Price vs fair |")
+        print("|---|---|---|---|---|---|---|")
+        for r in every:
+            print(f'| {r["start_et"]} | {r["game"]} | {r["selection"]} ML | {r["best_odds"]} | {r["fair_pct"]}% | ${r["profit_on_100"]} | {r["ev_pct"]:+.1f}% |')
+        return
     picks = [r for r in all_rows if r["fair_pct"] >= a.min_prob and r["ev_pct"] >= a.min_ev
              and r["sharp_sources"] >= a.min_sharp and r["ev_pinnacle_pct"] is not None
              and r["decimal"] >= max_fav_dec]
